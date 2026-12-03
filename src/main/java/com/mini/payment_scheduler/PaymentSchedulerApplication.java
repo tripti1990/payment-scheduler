@@ -18,8 +18,8 @@ import java.time.LocalDate;
 @SpringBootApplication
 public class PaymentSchedulerApplication {
 
-//	public static void main(String[] args) {
-//		SpringApplication.run(PaymentSchedulerApplication.class, args);
+	public static void main(String[] args) {
+		SpringApplication.run(PaymentSchedulerApplication.class, args);
 //	}
 //
 //
@@ -59,5 +59,5 @@ public class PaymentSchedulerApplication {
 //		};
 //
 //
-//	}
+	}
 }
