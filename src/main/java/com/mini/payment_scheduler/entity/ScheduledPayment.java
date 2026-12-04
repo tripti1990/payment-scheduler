@@ -1,6 +1,10 @@
 package com.mini.payment_scheduler.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Positive;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -15,24 +19,33 @@ public class ScheduledPayment {
     @ManyToOne
     @JoinColumn(name = "customer_id")
     private Customer customer;
+    @NotNull
+    @Positive
     @Column(name = "amount")
     private BigDecimal amount;
     @Column(name = "late_fee")
     private BigDecimal lateFee = BigDecimal.ZERO;
+    @NotBlank
+    @Pattern(regexp = "\\d{4}",message = "must be exactly 4 digits")
     @Column(name = "card_last4")
     private String cardLast4;
     @Enumerated(EnumType.STRING)
+    @NotNull
     @Column(name = "channel")
     private Channel channel;
     @Enumerated(EnumType.STRING)
+    @NotNull
     @Column(name = "created_by")
     private CreatedBy createdBy;
     @Enumerated(EnumType.STRING)
+    @NotNull
     @Column(name = "frequency")
     private Frequency frequency;
+    @NotNull
     @Column(name = "due_date")
     private LocalDate dueDate;
     @Column(name = "scheduled_date")
+    @NotNull
     private LocalDate scheduledDate;
     @Column(name = "next_run_date")
     private LocalDate nextRunDate;

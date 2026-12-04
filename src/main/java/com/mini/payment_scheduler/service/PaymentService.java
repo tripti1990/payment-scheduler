@@ -26,7 +26,7 @@ public class PaymentService {
     }
 
     public ScheduledPayment findById(int id) {
-        return paymentRepository.findById(id).orElseThrow(() -> new NotFoundException("Payment id " + id + "not found"));
+        return paymentRepository.findById(id).orElseThrow(() -> new NotFoundException("Payment id " + id + " not found"));
 
 
     }

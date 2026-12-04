@@ -1,6 +1,9 @@
 package com.mini.payment_scheduler.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "customer")
@@ -9,12 +12,19 @@ public class Customer {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
     private int id;
+    @NotBlank
+    @Size(max = 45)
     @Column(name = "first_name")
     private String firstName;
+    @NotBlank
+    @Size(max = 45)
     @Column(name = "last_name")
     private String lastName;
+    @NotBlank
+    @Email
     @Column(name = "email")
     private String email;
+    @Size(max = 20)
     @Column(name = "phone")
     private String phoneNumber;
     @Column(name = "active")

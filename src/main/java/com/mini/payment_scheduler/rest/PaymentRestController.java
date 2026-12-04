@@ -2,6 +2,7 @@ package com.mini.payment_scheduler.rest;
 
 import com.mini.payment_scheduler.entity.ScheduledPayment;
 import com.mini.payment_scheduler.service.PaymentService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,7 +20,7 @@ public class PaymentRestController {
     // POST /api/customers/2/payments  (JSON body)
     @PostMapping("/customers/{customerId}/payments")
     @ResponseStatus(HttpStatus.CREATED)
-    public PaymentResponse create(@PathVariable int customerId, @RequestBody ScheduledPayment payment){
+    public PaymentResponse create(@PathVariable int customerId,@Valid @RequestBody ScheduledPayment payment){
         ScheduledPayment saved = paymentService.create(customerId, payment);
         String warning = null;
         if (saved.getLateFee().compareTo(BigDecimal.ZERO) > 0) {
