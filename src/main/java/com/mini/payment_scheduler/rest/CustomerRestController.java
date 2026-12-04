@@ -2,6 +2,7 @@ package com.mini.payment_scheduler.rest;
 
 import com.mini.payment_scheduler.entity.Customer;
 import com.mini.payment_scheduler.service.CustomerService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -28,7 +29,7 @@ public class CustomerRestController {
     // POST /api/customers  (JSON body)
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Customer create(@RequestBody Customer customer){
+    public Customer create(@Valid @RequestBody Customer customer){
         return customerService.create(customer);
 
     }
