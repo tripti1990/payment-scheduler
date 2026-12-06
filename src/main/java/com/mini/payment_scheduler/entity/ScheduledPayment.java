@@ -52,6 +52,8 @@ public class ScheduledPayment {
     @Enumerated(EnumType.STRING)
     @Column(name = "status")
     private PaymentStatus paymentStatus = PaymentStatus.ACTIVE;
+    @Column(name = "failed_attempts")
+    private int failedAttempts;
 
     public ScheduledPayment() {
     }
@@ -65,6 +67,14 @@ public class ScheduledPayment {
         this.frequency = frequency;
         this.dueDate = dueDate;
         this.scheduledDate = scheduledDate;
+    }
+
+    public int getFailedAttempts() {
+        return failedAttempts;
+    }
+
+    public void setFailedAttempts(int failedAttempts) {
+        this.failedAttempts = failedAttempts;
     }
 
     public int getId() {
