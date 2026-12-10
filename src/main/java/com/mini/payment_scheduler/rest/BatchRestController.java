@@ -26,8 +26,10 @@ public class BatchRestController {
     }
     // GET /api/payments/5/attempts   → every try for one payment
     @GetMapping("/payments/{id}/attempts")
-    public List<PaymentAttempt> attempts(@PathVariable int id){
-        return batchService.findAttempts(id);
+    public List<AttemptResponse> attempts(@PathVariable int id){
+        return batchService.findAttempts(id).stream()
+                .map(a->AttemptResponse.from(a))
+                .toList();
     }
 
 }
