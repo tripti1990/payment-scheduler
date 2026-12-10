@@ -14,13 +14,14 @@ import java.util.List;
 public class PaymentRestController {
     private final PaymentService paymentService;
 
-    public PaymentRestController(PaymentService paymentService){
+    public PaymentRestController(PaymentService paymentService) {
         this.paymentService = paymentService;
     }
+
     // POST /api/customers/2/payments  (JSON body)
     @PostMapping("/customers/{customerId}/payments")
     @ResponseStatus(HttpStatus.CREATED)
-    public PaymentResponse create(@PathVariable int customerId,@Valid @RequestBody ScheduledPayment payment){
+    public PaymentResponse create(@PathVariable int customerId, @Valid @RequestBody ScheduledPayment payment) {
         ScheduledPayment saved = paymentService.create(customerId, payment);
         String warning = null;
         if (saved.getLateFee().compareTo(BigDecimal.ZERO) > 0) {
@@ -28,21 +29,28 @@ public class PaymentRestController {
                     + "). A late fee of $" + saved.getLateFee() + " applies.";
 
         }
-        return new PaymentResponse(saved,warning);
+        return PaymentResponse.from(saved, warning);
     }
+
     // GET /api/customers/2/payments
     @GetMapping("/customers/{customerId}/payments")
-    public List<ScheduledPayment> findByCustomer(@PathVariable int customerId){
-        return  paymentService.findByCustomer(customerId);
+    public List<PaymentResponse> findByCustomer(@PathVariable int customerId) {
+        return paymentService.findByCustomer(customerId).stream()
+                .map(p -> PaymentResponse.from(p, null))
+                .toList();
+
     }
+
     // GET /api/payments/5
     @GetMapping("/payments/{id}")
-    public ScheduledPayment findById(@PathVariable int id ){
-        return paymentService.findById(id);
+    public PaymentResponse findById(@PathVariable int id) {
+        return PaymentResponse.from(paymentService.findById(id), null);
     }
+
     // DELETE /api/payments/5  → soft cancel, the row stays
     @DeleteMapping("/payments/{id}")
-    public  ScheduledPayment cancel(@PathVariable int id){
-        return paymentService.cancel(id);
+    public PaymentResponse cancel(@PathVariable int id) {
+      return PaymentResponse.from(paymentService.cancel(id), null);
+
     }
 }
