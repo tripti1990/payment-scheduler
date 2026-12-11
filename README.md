@@ -131,6 +131,8 @@ Response `201 Created`:
    ```
    The API runs on `http://localhost:8080`.
 
+Database settings can be overridden with the environment variables `DB_URL`, `DB_USERNAME` and `DB_PASSWORD`. The defaults match the local setup above.
+
 ## Tests
 
 ```
